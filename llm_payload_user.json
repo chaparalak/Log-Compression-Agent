@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "window_minutes": 5,
+    "time_range": {
+      "start": "2026-04-22T14:10:00+00:00",
+      "end": "2026-04-22T14:15:00+00:00"
+    },
+    "total_events": 6,
+    "unique_templates": 4,
+    "templates_in_payload": 4,
+    "anomalies_in_payload": 2,
+    "represented_event_ratio": 1.0,
+    "approx_token_estimate": {
+      "raw": 116,
+      "payload": 502,
+      "reduction_ratio": -3.3276
+    }
+  },
+  "anomalies": [
+    {
+      "template_id": "f1e9d6afdb59",
+      "template": "checkout-service DB timeout for customer_id=<NUM> after <NUM> ms",
+      "reason": "high_error_ratio",
+      "score": 2.5,
+      "count": 3
+    },
+    {
+      "template_id": "f1e9d6afdb59",
+      "template": "checkout-service DB timeout for customer_id=<NUM> after <NUM> ms",
+      "reason": "rare_error_template",
+      "score": 2.0,
+      "count": 3
+    }
+  ],
+  "templates": [
+    {
+      "template_id": "f1e9d6afdb59",
+      "template": "checkout-service DB timeout for customer_id=<NUM> after <NUM> ms",
+      "count": 3,
+      "first_seen": "2026-04-22T14:10:01+00:00",
+      "last_seen": "2026-04-22T14:10:14+00:00",
+      "levels": {
+        "ERROR": 3
+      },
+      "services": {
+        "checkout-service": 3
+      },
+      "exemplars": [
+        "2026-04-22 14:10:01 ERROR checkout-service DB timeout for customer_id=123 after 5000 ms",
+        "2026-04-22 14:10:03 ERROR checkout-service DB timeout for customer_id=456 after 5000 ms"
+      ]
+    },
+    {
+      "template_id": "037dfcd540ea",
+      "template": "payment-service Retry attempt request_id=abc123",
+      "count": 1,
+      "first_seen": "2026-04-22T14:10:10+00:00",
+      "last_seen": "2026-04-22T14:10:10+00:00",
+      "levels": {
+        "WARN": 1
+      },
+      "services": {
+        "payment-service": 1
+      },
+      "exemplars": [
+        "2026-04-22 14:10:10 WARN payment-service Retry attempt request_id=abc123"
+      ]
+    },
+    {
+      "template_id": "a9082b55b147",
+      "template": "auth-service Login success user_id=<NUM>",
+      "count": 1,
+      "first_seen": "2026-04-22T14:10:20+00:00",
+      "last_seen": "2026-04-22T14:10:20+00:00",
+      "levels": {
+        "INFO": 1
+      },
+      "services": {
+        "auth-service": 1
+      },
+      "exemplars": [
+        "2026-04-22 14:10:20 INFO auth-service Login success user_id=42"
+      ]
+    },
+    {
+      "template_id": "32e91e2eccb6",
+      "template": "payment-service Retry attempt request_id=def456",
+      "count": 1,
+      "first_seen": "2026-04-22T14:10:22+00:00",
+      "last_seen": "2026-04-22T14:10:22+00:00",
+      "levels": {
+        "WARN": 1
+      },
+      "services": {
+        "payment-service": 1
+      },
+      "exemplars": [
+        "2026-04-22 14:10:22 WARN payment-service Retry attempt request_id=def456"
+      ]
+    }
+  ],
+  "drilldown": {
+    "top_template_ids": [
+      "f1e9d6afdb59",
+      "037dfcd540ea",
+      "a9082b55b147",
+      "32e91e2eccb6"
+    ],
+    "top_anomaly_template_ids": [
+      "f1e9d6afdb59",
+      "f1e9d6afdb59"
+    ]
+  },
+  "prompt_hint": "You are a reliability engineer. Analyze anomalies first, then dominant templates. Infer likely incident causes, affected services, and next diagnostic queries. Call out uncertainty explicitly.",
+  "qa": {
+    "question": "which service is most impacted?",
+    "answer": "Most impacted services by log volume:\n1. checkout-service (events=3)\n2. payment-service (events=2)\n3. auth-service (events=1)"
+  }
+}

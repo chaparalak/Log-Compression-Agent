@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "log-compression-agent"
+version = "0.1.0"
+description = "Token-efficient log compression pipeline for LLM analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "drain3>=0.9.11",
+  "python-dateutil>=2.9.0",
+]
+
+[project.scripts]
+log-agent = "log_agent.cli:main"
+log-agent-gui = "log_agent.gui:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

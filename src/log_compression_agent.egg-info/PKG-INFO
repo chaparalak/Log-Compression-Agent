@@ -1,0 +1,75 @@
+Metadata-Version: 2.4
+Name: log-compression-agent
+Version: 0.1.0
+Summary: Token-efficient log compression pipeline for LLM analysis
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: drain3>=0.9.11
+Requires-Dist: python-dateutil>=2.9.0
+
+# Log Compression Agent (MVP)
+
+This project builds a token-efficient payload from large log files before sending context to an LLM.
+
+## What it does
+
+- Parses raw or JSON logs into a normalized event schema.
+- Mines repeated log templates (Drain3, with a local fallback).
+- Aggregates by time window into compact template summaries.
+- Flags likely anomalies (rare templates, error bursts, sudden spikes).
+- Builds a bounded-size JSON payload for an LLM.
+
+## Why this helps
+
+Instead of feeding thousands of near-duplicate log lines, the agent sends:
+
+- Top anomaly findings
+- Template counts and trends
+- 1-3 representative lines per template
+
+This usually reduces prompt size by 90%+ for noisy production logs.
+
+## Quick start
+
+1. Create a virtual environment and install dependencies.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+2. Run the agent on logs.
+
+```bash
+python -m log_agent.cli --input sample.log --format raw --window-minutes 5 --max-templates 60 --max-anomalies 40 --output llm_payload.json
+```
+
+For JSON logs:
+
+```bash
+python -m log_agent.cli --input app.ndjson --format json --message-field message --timestamp-field timestamp --level-field level
+```
+
+## Output contract
+
+The agent writes a single JSON payload with:
+
+- `meta`: window size, event counts, compression stats
+- `anomalies`: ranked findings with reason and score
+- `templates`: compact per-template summaries
+- `drilldown`: short exemplars for highest-priority templates
+- `prompt_hint`: a suggested instruction block for your downstream LLM
+
+## Suggested architecture for production
+
+- Ingest: Vector or Fluent Bit
+- Store/query: OpenSearch or Loki
+- Compression: this agent (template + anomaly summarization)
+- Final context packing: LLMLingua / contextual compression retriever
+
+## Notes
+
+- Drain3 works best when logs are structured similarly over time.
+- If no timestamp is found in raw logs, ingestion time is used.
+- The fallback template miner works without Drain3, but Drain3 is recommended for better clustering quality.

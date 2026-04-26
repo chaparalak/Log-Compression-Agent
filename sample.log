@@ -1,0 +1,9 @@
+2026-04-25T10:00:01Z INFO Auth login success user=101 ip=10.0.0.1
+2026-04-25T10:00:03Z INFO Auth login success user=102 ip=10.0.0.2
+2026-04-25T10:00:05Z ERROR Auth login failed user=999 ip=10.0.0.9 reason=bad_password
+2026-04-25T10:00:08Z ERROR Auth login failed user=998 ip=10.0.0.8 reason=bad_password
+2026-04-25T10:00:12Z INFO Orders checkout completed order_id=12345 amount=42
+2026-04-25T10:00:17Z ERROR Payments gateway timeout trace=ab12cd34ef56
+2026-04-25T10:00:20Z ERROR Payments gateway timeout trace=bb12cd34ef56
+2026-04-25T10:00:25Z ERROR Payments gateway timeout trace=cb12cd34ef56
+2026-04-25T10:00:29Z WARN API high latency endpoint=/v1/cart p95=1200

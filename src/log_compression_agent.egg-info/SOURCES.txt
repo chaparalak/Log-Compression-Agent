@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+src/log_agent/__init__.py
+src/log_agent/anomalies.py
+src/log_agent/cli.py
+src/log_agent/models.py
+src/log_agent/packer.py
+src/log_agent/parser.py
+src/log_agent/summarize.py
+src/log_agent/templating.py
+src/log_compression_agent.egg-info/PKG-INFO
+src/log_compression_agent.egg-info/SOURCES.txt
+src/log_compression_agent.egg-info/dependency_links.txt
+src/log_compression_agent.egg-info/entry_points.txt
+src/log_compression_agent.egg-info/requires.txt
+src/log_compression_agent.egg-info/top_level.txt

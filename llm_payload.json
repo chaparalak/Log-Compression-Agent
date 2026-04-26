@@ -1,0 +1,1460 @@
+{
+  "meta": {
+    "window_minutes": 5,
+    "time_range": {
+      "start": "2026-04-26T17:30:00+00:00",
+      "end": "2026-04-26T17:35:00+00:00"
+    },
+    "total_events": 3814,
+    "unique_templates": 2497,
+    "templates_in_payload": 80,
+    "anomalies_in_payload": 7,
+    "represented_event_ratio": 0.3506,
+    "approx_token_estimate": {
+      "raw": 40123,
+      "payload": 7197,
+      "reduction_ratio": 0.8206
+    }
+  },
+  "anomalies": [
+    {
+      "template_id": "20a5063ce73c",
+      "template": "#@ ",
+      "reason": "count_spike",
+      "score": 43.503,
+      "count": 485
+    },
+    {
+      "template_id": "70ff6d13775a",
+      "template": "#@ #",
+      "reason": "count_spike",
+      "score": 22.931,
+      "count": 251
+    },
+    {
+      "template_id": "0e0e251e5377",
+      "template": "#@ }",
+      "reason": "count_spike",
+      "score": 10.36,
+      "count": 108
+    },
+    {
+      "template_id": "243280242f9a",
+      "template": "#@   }",
+      "reason": "count_spike",
+      "score": 8.338,
+      "count": 85
+    },
+    {
+      "template_id": "6d46d0a37883",
+      "template": "#@ ##############################################################################",
+      "reason": "count_spike",
+      "score": 7.899,
+      "count": 80
+    },
+    {
+      "template_id": "80cf89bae4ee",
+      "template": "#@     }",
+      "reason": "count_spike",
+      "score": 3.151,
+      "count": 26
+    },
+    {
+      "template_id": "e1ae2429f9fd",
+      "template": "#@   parse_proc_arguments -args $args ra",
+      "reason": "count_spike",
+      "score": 3.151,
+      "count": 26
+    }
+  ],
+  "templates": [
+    {
+      "template_id": "20a5063ce73c",
+      "template": "#@ ",
+      "count": 485,
+      "first_seen": "2026-04-26T17:33:59.111523+00:00",
+      "last_seen": "2026-04-26T17:33:59.219715+00:00",
+      "levels": {
+        "INFO": 485
+      },
+      "services": {
+        "unknown": 485
+      },
+      "exemplars": [
+        "#@ ",
+        "#@ "
+      ]
+    },
+    {
+      "template_id": "70ff6d13775a",
+      "template": "#@ #",
+      "count": 251,
+      "first_seen": "2026-04-26T17:33:59.111769+00:00",
+      "last_seen": "2026-04-26T17:33:59.212471+00:00",
+      "levels": {
+        "INFO": 251
+      },
+      "services": {
+        "unknown": 251
+      },
+      "exemplars": [
+        "#@ #",
+        "#@ #"
+      ]
+    },
+    {
+      "template_id": "0e0e251e5377",
+      "template": "#@ }",
+      "count": 108,
+      "first_seen": "2026-04-26T17:33:59.113328+00:00",
+      "last_seen": "2026-04-26T17:33:59.218762+00:00",
+      "levels": {
+        "INFO": 108
+      },
+      "services": {
+        "unknown": 108
+      },
+      "exemplars": [
+        "#@ }",
+        "#@ }"
+      ]
+    },
+    {
+      "template_id": "243280242f9a",
+      "template": "#@   }",
+      "count": 85,
+      "first_seen": "2026-04-26T17:33:59.114807+00:00",
+      "last_seen": "2026-04-26T17:33:59.217795+00:00",
+      "levels": {
+        "INFO": 85
+      },
+      "services": {
+        "unknown": 85
+      },
+      "exemplars": [
+        "#@   }",
+        "#@   }"
+      ]
+    },
+    {
+      "template_id": "6d46d0a37883",
+      "template": "#@ ##############################################################################",
+      "count": 80,
+      "first_seen": "2026-04-26T17:33:59.114952+00:00",
+      "last_seen": "2026-04-26T17:33:59.159117+00:00",
+      "levels": {
+        "INFO": 80
+      },
+      "services": {
+        "unknown": 80
+      },
+      "exemplars": [
+        "#@ ##############################################################################",
+        "#@ ##############################################################################"
+      ]
+    },
+    {
+      "template_id": "80cf89bae4ee",
+      "template": "#@     }",
+      "count": 26,
+      "first_seen": "2026-04-26T17:33:59.119575+00:00",
+      "last_seen": "2026-04-26T17:33:59.216512+00:00",
+      "levels": {
+        "INFO": 26
+      },
+      "services": {
+        "unknown": 26
+      },
+      "exemplars": [
+        "#@     }",
+        "#@     }"
+      ]
+    },
+    {
+      "template_id": "e1ae2429f9fd",
+      "template": "#@   parse_proc_arguments -args $args ra",
+      "count": 26,
+      "first_seen": "2026-04-26T17:33:59.124464+00:00",
+      "last_seen": "2026-04-26T17:33:59.159248+00:00",
+      "levels": {
+        "INFO": 26
+      },
+      "services": {
+        "unknown": 26
+      },
+      "exemplars": [
+        "#@   parse_proc_arguments -args $args ra",
+        "#@   parse_proc_arguments -args $args ra"
+      ]
+    },
+    {
+      "template_id": "c7d32e3c3224",
+      "template": "#@   return [uplevel #<NUM> $cmd]",
+      "count": 13,
+      "first_seen": "2026-04-26T17:33:59.124569+00:00",
+      "last_seen": "2026-04-26T17:33:59.158233+00:00",
+      "levels": {
+        "INFO": 13
+      },
+      "services": {
+        "unknown": 13
+      },
+      "exemplars": [
+        "#@   return [uplevel #0 $cmd]",
+        "#@   return [uplevel #0 $cmd]"
+      ]
+    },
+    {
+      "template_id": "bb2fcd2ece15",
+      "template": "#@     } else {",
+      "count": 10,
+      "first_seen": "2026-04-26T17:33:59.119393+00:00",
+      "last_seen": "2026-04-26T17:33:59.205940+00:00",
+      "levels": {
+        "INFO": 10
+      },
+      "services": {
+        "unknown": 10
+      },
+      "exemplars": [
+        "#@     } else {",
+        "#@     } else {"
+      ]
+    },
+    {
+      "template_id": "424af5a7e016",
+      "template": "#@ if { [string match -nocase {*icc_shell*} $synopsys_program_name] } {",
+      "count": 10,
+      "first_seen": "2026-04-26T17:33:59.135517+00:00",
+      "last_seen": "2026-04-26T17:33:59.209902+00:00",
+      "levels": {
+        "INFO": 10
+      },
+      "services": {
+        "unknown": 10
+      },
+      "exemplars": [
+        "#@ if { [string match -nocase {*icc_shell*} $synopsys_program_name] } {",
+        "#@ if { [string match -nocase {*icc_shell*} $synopsys_program_name] } {"
+      ]
+    },
+    {
+      "template_id": "cd3fafd195c1",
+      "template": "#@   } else {",
+      "count": 10,
+      "first_seen": "2026-04-26T17:33:59.137007+00:00",
+      "last_seen": "2026-04-26T17:33:59.216533+00:00",
+      "levels": {
+        "INFO": 10
+      },
+      "services": {
+        "unknown": 10
+      },
+      "exemplars": [
+        "#@   } else {",
+        "#@   } else {"
+      ]
+    },
+    {
+      "template_id": "982748b828c9",
+      "template": "#@ } else {",
+      "count": 9,
+      "first_seen": "2026-04-26T17:33:59.113211+00:00",
+      "last_seen": "2026-04-26T17:33:59.208539+00:00",
+      "levels": {
+        "INFO": 9
+      },
+      "services": {
+        "unknown": 9
+      },
+      "exemplars": [
+        "#@ } else {",
+        "#@ } else {"
+      ]
+    },
+    {
+      "template_id": "2d0ed9aa80bc",
+      "template": "#@       }",
+      "count": 9,
+      "first_seen": "2026-04-26T17:33:59.132028+00:00",
+      "last_seen": "2026-04-26T17:33:59.217310+00:00",
+      "levels": {
+        "INFO": 9
+      },
+      "services": {
+        "unknown": 9
+      },
+      "exemplars": [
+        "#@       }",
+        "#@       }"
+      ]
+    },
+    {
+      "template_id": "11771e85f625",
+      "template": "#@        return <NUM>",
+      "count": 8,
+      "first_seen": "2026-04-26T17:33:59.144227+00:00",
+      "last_seen": "2026-04-26T17:33:59.145058+00:00",
+      "levels": {
+        "INFO": 8
+      },
+      "services": {
+        "unknown": 8
+      },
+      "exemplars": [
+        "#@        return 0",
+        "#@        return 0"
+      ]
+    },
+    {
+      "template_id": "824799a8c99a",
+      "template": "#@     return [uplevel #<NUM> $cmd]",
+      "count": 7,
+      "first_seen": "2026-04-26T17:33:59.134445+00:00",
+      "last_seen": "2026-04-26T17:33:59.160283+00:00",
+      "levels": {
+        "INFO": 7
+      },
+      "services": {
+        "unknown": 7
+      },
+      "exemplars": [
+        "#@     return [uplevel #0 $cmd]",
+        "#@     return [uplevel #0 $cmd]"
+      ]
+    },
+    {
+      "template_id": "89946c2baf73",
+      "template": "#@   set cmd \"\"",
+      "count": 7,
+      "first_seen": "2026-04-26T17:33:59.137788+00:00",
+      "last_seen": "2026-04-26T17:33:59.146381+00:00",
+      "levels": {
+        "INFO": 7
+      },
+      "services": {
+        "unknown": 7
+      },
+      "exemplars": [
+        "#@   set cmd \"\"",
+        "#@   set cmd \"\""
+      ]
+    },
+    {
+      "template_id": "9acdbe7a10da",
+      "template": "#@ #}",
+      "count": 7,
+      "first_seen": "2026-04-26T17:33:59.152991+00:00",
+      "last_seen": "2026-04-26T17:33:59.213090+00:00",
+      "levels": {
+        "INFO": 7
+      },
+      "services": {
+        "unknown": 7
+      },
+      "exemplars": [
+        "#@ #}",
+        "#@ #}"
+      ]
+    },
+    {
+      "template_id": "6ab18eeb2abc",
+      "template": "#@  ",
+      "count": 6,
+      "first_seen": "2026-04-26T17:33:59.119159+00:00",
+      "last_seen": "2026-04-26T17:33:59.198665+00:00",
+      "levels": {
+        "INFO": 6
+      },
+      "services": {
+        "unknown": 6
+      },
+      "exemplars": [
+        "#@  ",
+        "#@  "
+      ]
+    },
+    {
+      "template_id": "777562ad44f2",
+      "template": "#@   ",
+      "count": 6,
+      "first_seen": "2026-04-26T17:33:59.140662+00:00",
+      "last_seen": "2026-04-26T17:33:59.146369+00:00",
+      "levels": {
+        "INFO": 6
+      },
+      "services": {
+        "unknown": 6
+      },
+      "exemplars": [
+        "#@   ",
+        "#@   "
+      ]
+    },
+    {
+      "template_id": "bb3ec705976f",
+      "template": "#@ if { $synopsys_program_name == \"icc_shell\"} {",
+      "count": 6,
+      "first_seen": "2026-04-26T17:33:59.202248+00:00",
+      "last_seen": "2026-04-26T17:33:59.210258+00:00",
+      "levels": {
+        "INFO": 6
+      },
+      "services": {
+        "unknown": 6
+      },
+      "exemplars": [
+        "#@ if { $synopsys_program_name == \"icc_shell\"} {",
+        "#@ if { $synopsys_program_name == \"icc_shell\"} {"
+      ]
+    },
+    {
+      "template_id": "14b71640ebb4",
+      "template": "#@       {file_names \"Files to read\" file_names list required}",
+      "count": 5,
+      "first_seen": "2026-04-26T17:33:59.124705+00:00",
+      "last_seen": "2026-04-26T17:33:59.130876+00:00",
+      "levels": {
+        "INFO": 5
+      },
+      "services": {
+        "unknown": 5
+      },
+      "exemplars": [
+        "#@       {file_names \"Files to read\" file_names list required}",
+        "#@       {file_names \"Files to read\" file_names list required}"
+      ]
+    },
+    {
+      "template_id": "62dea408ac2f",
+      "template": "#@ # ",
+      "count": 4,
+      "first_seen": "2026-04-26T17:33:59.111073+00:00",
+      "last_seen": "2026-04-26T17:33:59.207432+00:00",
+      "levels": {
+        "INFO": 4
+      },
+      "services": {
+        "unknown": 4
+      },
+      "exemplars": [
+        "#@ # ",
+        "#@ # "
+      ]
+    },
+    {
+      "template_id": "bca331e1addc",
+      "template": "#@ if { [string compare $dc_shell_mode \"tcl\"] == <NUM> } {",
+      "count": 4,
+      "first_seen": "2026-04-26T17:33:59.113687+00:00",
+      "last_seen": "2026-04-26T17:33:59.175856+00:00",
+      "levels": {
+        "INFO": 4
+      },
+      "services": {
+        "unknown": 4
+      },
+      "exemplars": [
+        "#@ if { [string compare $dc_shell_mode \"tcl\"] == 0 } {",
+        "#@ if { [string compare $dc_shell_mode \"tcl\"] == 0 } {"
+      ]
+    },
+    {
+      "template_id": "3a540cdc3702",
+      "template": "#@      }",
+      "count": 4,
+      "first_seen": "2026-04-26T17:33:59.128424+00:00",
+      "last_seen": "2026-04-26T17:33:59.145153+00:00",
+      "levels": {
+        "INFO": 4
+      },
+      "services": {
+        "unknown": 4
+      },
+      "exemplars": [
+        "#@      }",
+        "#@      }"
+      ]
+    },
+    {
+      "template_id": "0d1d4fe92e01",
+      "template": "#@       return [uplevel #<NUM> $cmd]",
+      "count": 4,
+      "first_seen": "2026-04-26T17:33:59.137969+00:00",
+      "last_seen": "2026-04-26T17:33:59.142915+00:00",
+      "levels": {
+        "INFO": 4
+      },
+      "services": {
+        "unknown": 4
+      },
+      "exemplars": [
+        "#@       return [uplevel #0 $cmd]",
+        "#@       return [uplevel #0 $cmd]"
+      ]
+    },
+    {
+      "template_id": "a6b3bb290531",
+      "template": "#@   } ",
+      "count": 4,
+      "first_seen": "2026-04-26T17:33:59.140370+00:00",
+      "last_seen": "2026-04-26T17:33:59.178144+00:00",
+      "levels": {
+        "INFO": 4
+      },
+      "services": {
+        "unknown": 4
+      },
+      "exemplars": [
+        "#@   } ",
+        "#@   } "
+      ]
+    },
+    {
+      "template_id": "bf8b3799f508",
+      "template": "#@       return <NUM>",
+      "count": 4,
+      "first_seen": "2026-04-26T17:33:59.142820+00:00",
+      "last_seen": "2026-04-26T17:33:59.146962+00:00",
+      "levels": {
+        "INFO": 4
+      },
+      "services": {
+        "unknown": 4
+      },
+      "exemplars": [
+        "#@       return 0",
+        "#@       return 1"
+      ]
+    },
+    {
+      "template_id": "e22826c8fd96",
+      "template": "#@        return [uplevel #<NUM> $cmd]",
+      "count": 4,
+      "first_seen": "2026-04-26T17:33:59.144531+00:00",
+      "last_seen": "2026-04-26T17:33:59.145257+00:00",
+      "levels": {
+        "INFO": 4
+      },
+      "services": {
+        "unknown": 4
+      },
+      "exemplars": [
+        "#@        return [uplevel #0 $cmd]",
+        "#@        return [uplevel #0 $cmd]"
+      ]
+    },
+    {
+      "template_id": "37341f0e7b67",
+      "template": "#@         }",
+      "count": 4,
+      "first_seen": "2026-04-26T17:33:59.154800+00:00",
+      "last_seen": "2026-04-26T17:33:59.217290+00:00",
+      "levels": {
+        "INFO": 4
+      },
+      "services": {
+        "unknown": 4
+      },
+      "exemplars": [
+        "#@         }",
+        "#@         }"
+      ]
+    },
+    {
+      "template_id": "aed6bfce89c8",
+      "template": "#@ ####/* Name rule for VHDL */",
+      "count": 4,
+      "first_seen": "2026-04-26T17:33:59.209396+00:00",
+      "last_seen": "2026-04-26T17:33:59.209723+00:00",
+      "levels": {
+        "INFO": 4
+      },
+      "services": {
+        "unknown": 4
+      },
+      "exemplars": [
+        "#@ ####/* Name rule for VHDL */",
+        "#@ ####/* Name rule for VHDL */"
+      ]
+    },
+    {
+      "template_id": "25a0db4497cc",
+      "template": "#@ #    }",
+      "count": 4,
+      "first_seen": "2026-04-26T17:33:59.212312+00:00",
+      "last_seen": "2026-04-26T17:33:59.213068+00:00",
+      "levels": {
+        "INFO": 4
+      },
+      "services": {
+        "unknown": 4
+      },
+      "exemplars": [
+        "#@ #    }",
+        "#@ #    }"
+      ]
+    },
+    {
+      "template_id": "f4eb51a95e9c",
+      "template": "#@   close $chan",
+      "count": 4,
+      "first_seen": "2026-04-26T17:33:59.214964+00:00",
+      "last_seen": "2026-04-26T17:33:59.218626+00:00",
+      "levels": {
+        "INFO": 4
+      },
+      "services": {
+        "unknown": 4
+      },
+      "exemplars": [
+        "#@   close $chan",
+        "#@   close $chan"
+      ]
+    },
+    {
+      "template_id": "5ec255b2de30",
+      "template": "#@  }",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.113967+00:00",
+      "last_seen": "2026-04-26T17:33:59.215624+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@  }",
+        "#@  }"
+      ]
+    },
+    {
+      "template_id": "4db06a787cce",
+      "template": "#@   if {$synopsys_program_name != \"dc_sms_shell\"} {",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.114733+00:00",
+      "last_seen": "2026-04-26T17:33:59.208473+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@   if {$synopsys_program_name != \"dc_sms_shell\"} {",
+        "#@   if {$synopsys_program_name != \"dc_sms_shell\"} {"
+      ]
+    },
+    {
+      "template_id": "08eac161a8a4",
+      "template": "#@   global _Variable_Groups",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.116471+00:00",
+      "last_seen": "2026-04-26T17:33:59.121664+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@   global _Variable_Groups",
+        "#@   global _Variable_Groups"
+      ]
+    },
+    {
+      "template_id": "2b1d1b1717f9",
+      "template": "#@   if { ![info exists _Variable_Groups($group)] } {",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.116676+00:00",
+      "last_seen": "2026-04-26T17:33:59.122210+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@   if { ![info exists _Variable_Groups($group)] } {",
+        "#@   if { ![info exists _Variable_Groups($group)] } {"
+      ]
+    },
+    {
+      "template_id": "29dffbc173ba",
+      "template": "#@   return <NUM>",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.117521+00:00",
+      "last_seen": "2026-04-26T17:33:59.149422+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@   return 1",
+        "#@   return 1"
+      ]
+    },
+    {
+      "template_id": "018d0517cfe1",
+      "template": "#@                                                                                                                                              ",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.136487+00:00",
+      "last_seen": "2026-04-26T17:33:59.136919+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@                                                                                                                                              ",
+        "#@                                                                                                                                              "
+      ]
+    },
+    {
+      "template_id": "5a1adba2248d",
+      "template": "#@      set read_mw_with_dps_filter true",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.136549+00:00",
+      "last_seen": "2026-04-26T17:33:59.136870+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@      set read_mw_with_dps_filter true",
+        "#@      set read_mw_with_dps_filter true"
+      ]
+    },
+    {
+      "template_id": "9be390082147",
+      "template": "#@   if {[info exists ra(-technology)]} {",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.138178+00:00",
+      "last_seen": "2026-04-26T17:33:59.144621+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@   if {[info exists ra(-technology)]} {",
+        "#@   if {[info exists ra(-technology)]} {"
+      ]
+    },
+    {
+      "template_id": "2bb7edb6142f",
+      "template": "#@   if {[info exists ra(-mw_reference_library)]} {",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.139452+00:00",
+      "last_seen": "2026-04-26T17:33:59.141604+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@   if {[info exists ra(-mw_reference_library)]} {",
+        "#@   if {[info exists ra(-mw_reference_library)]} {"
+      ]
+    },
+    {
+      "template_id": "3623e5ed13e9",
+      "template": "#@   if {[info exists ra(-reference_control_file)]} {",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.139535+00:00",
+      "last_seen": "2026-04-26T17:33:59.144058+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@   if {[info exists ra(-reference_control_file)]} {",
+        "#@   if {[info exists ra(-reference_control_file)]} {"
+      ]
+    },
+    {
+      "template_id": "85f4c2e5ddd3",
+      "template": "#@     return <NUM>",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.140862+00:00",
+      "last_seen": "2026-04-26T17:33:59.149315+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@     return 0",
+        "#@     return 0"
+      ]
+    },
+    {
+      "template_id": "ad63bc8ab850",
+      "template": "#@     if {![uplevel #<NUM> $cmd]} {",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.143058+00:00",
+      "last_seen": "2026-04-26T17:33:59.143274+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@     if {![uplevel #0 $cmd]} {",
+        "#@     if {![uplevel #0 $cmd]} {"
+      ]
+    },
+    {
+      "template_id": "15e45bb20bab",
+      "template": "#@       return",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.143082+00:00",
+      "last_seen": "2026-04-26T17:33:59.143297+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@       return",
+        "#@       return"
+      ]
+    },
+    {
+      "template_id": "c7d0fcf62c79",
+      "template": "#@      } else {",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.144482+00:00",
+      "last_seen": "2026-04-26T17:33:59.145082+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@      } else {",
+        "#@      } else {"
+      ]
+    },
+    {
+      "template_id": "e948f515999e",
+      "template": "#@         ",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.147336+00:00",
+      "last_seen": "2026-04-26T17:33:59.154740+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@         ",
+        "#@         "
+      ]
+    },
+    {
+      "template_id": "8d3f6eb9149e",
+      "template": "#@ #} else {",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.161259+00:00",
+      "last_seen": "2026-04-26T17:33:59.211169+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@ #} else {",
+        "#@ #} else {"
+      ]
+    },
+    {
+      "template_id": "dc0dd5af1358",
+      "template": "#@ if { [string compare $dc_shell_mode \"default\"] == <NUM> } {",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.163390+00:00",
+      "last_seen": "2026-04-26T17:33:59.210008+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@ if { [string compare $dc_shell_mode \"default\"] == 0 } {",
+        "#@ if { [string compare $dc_shell_mode \"default\"] == 0 } {"
+      ]
+    },
+    {
+      "template_id": "b36160ba5f85",
+      "template": "#@ #       These variables affect the schematics created by the",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.169539+00:00",
+      "last_seen": "2026-04-26T17:33:59.170168+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@ #       These variables affect the schematics created by the",
+        "#@ #       These variables affect the schematics created by the"
+      ]
+    },
+    {
+      "template_id": "c04ed2668f9a",
+      "template": "#@   set tcl_file \"$::nglc_result_path/$::nglc_log_path/$::nglc_replay_tcl_file\"",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.214862+00:00",
+      "last_seen": "2026-04-26T17:33:59.218349+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@   set tcl_file \"$::nglc_result_path/$::nglc_log_path/$::nglc_replay_tcl_file\"",
+        "#@   set tcl_file \"$::nglc_result_path/$::nglc_log_path/$::nglc_replay_tcl_file\""
+      ]
+    },
+    {
+      "template_id": "cf6cfc891251",
+      "template": "#@   set chan [open $tcl_file a]",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.214884+00:00",
+      "last_seen": "2026-04-26T17:33:59.218393+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@   set chan [open $tcl_file a]",
+        "#@   set chan [open $tcl_file a]"
+      ]
+    },
+    {
+      "template_id": "a2c0d32b4c0b",
+      "template": "#@   export_tcl_var $chan ",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.214906+00:00",
+      "last_seen": "2026-04-26T17:33:59.218472+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@   export_tcl_var $chan ",
+        "#@   export_tcl_var $chan "
+      ]
+    },
+    {
+      "template_id": "406c89b0b060",
+      "template": "#@   run_libra_with_echo $tcl_file",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.214986+00:00",
+      "last_seen": "2026-04-26T17:33:59.218668+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@   run_libra_with_echo $tcl_file",
+        "#@   run_libra_with_echo $tcl_file"
+      ]
+    },
+    {
+      "template_id": "ac360cdf597b",
+      "template": "#@ set_output_delay <NUM>.<NUM> -clock clk [all_outputs]",
+      "count": 3,
+      "first_seen": "2026-04-26T17:33:59.219240+00:00",
+      "last_seen": "2026-04-26T17:33:59.219659+00:00",
+      "levels": {
+        "INFO": 3
+      },
+      "services": {
+        "unknown": 3
+      },
+      "exemplars": [
+        "#@ set_output_delay 0.5 -clock clk [all_outputs]",
+        "#@ set_output_delay 0.6 -clock clk [all_outputs]"
+      ]
+    },
+    {
+      "template_id": "7e7c0f1b3b72",
+      "template": "#@ #               user interface.",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.115228+00:00",
+      "last_seen": "2026-04-26T17:33:59.123308+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@ #               user interface.",
+        "#@ #               user interface."
+      ]
+    },
+    {
+      "template_id": "504e532ab08f",
+      "template": "#@ #               Below the proc is the command which creates the command",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.115934+00:00",
+      "last_seen": "2026-04-26T17:33:59.118107+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@ #               Below the proc is the command which creates the command",
+        "#@ #               Below the proc is the command which creates the command"
+      ]
+    },
+    {
+      "template_id": "0523df3fb6bf",
+      "template": "#@ #               help information and semantic data for the argument.",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.115970+00:00",
+      "last_seen": "2026-04-26T17:33:59.118143+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@ #               help information and semantic data for the argument.",
+        "#@ #               help information and semantic data for the argument."
+      ]
+    },
+    {
+      "template_id": "8ec8403c1454",
+      "template": "#@ #  RETURNS:     <NUM> if it is successful.",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.116045+00:00",
+      "last_seen": "2026-04-26T17:33:59.118216+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@ #  RETURNS:     1 if it is successful.",
+        "#@ #  RETURNS:     1 if it is successful."
+      ]
+    },
+    {
+      "template_id": "5b25b4aa6a9c",
+      "template": "#@   parse_proc_arguments -args $args resarr",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.116528+00:00",
+      "last_seen": "2026-04-26T17:33:59.118657+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@   parse_proc_arguments -args $args resarr",
+        "#@   parse_proc_arguments -args $args resarr"
+      ]
+    },
+    {
+      "template_id": "a102b899aca2",
+      "template": "#@   set group $resarr(group)",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.116581+00:00",
+      "last_seen": "2026-04-26T17:33:59.118703+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@   set group $resarr(group)",
+        "#@   set group $resarr(group)"
+      ]
+    },
+    {
+      "template_id": "72a91bbed761",
+      "template": "#@   if { [string compare $group \"all\"] == <NUM> } {",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.118757+00:00",
+      "last_seen": "2026-04-26T17:33:59.121749+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@   if { [string compare $group \"all\"] == 0 } {",
+        "#@   if { [string compare $group \"all\"] == 0 } {"
+      ]
+    },
+    {
+      "template_id": "26e1a2bf1885",
+      "template": "#@     return -code error \"Variable group '$group' does not exist.\"",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.118962+00:00",
+      "last_seen": "2026-04-26T17:33:59.122260+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@     return -code error \"Variable group '$group' does not exist.\"",
+        "#@     return -code error \"Variable group '$group' does not exist.\""
+      ]
+    },
+    {
+      "template_id": "6503f46dca92",
+      "template": "#@   foreach var [lsort $_Variable_Groups($group)] {",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.119177+00:00",
+      "last_seen": "2026-04-26T17:33:59.122492+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@   foreach var [lsort $_Variable_Groups($group)] {",
+        "#@   foreach var [lsort $_Variable_Groups($group)] {"
+      ]
+    },
+    {
+      "template_id": "009cf5988dd9",
+      "template": "#@     set cmd \"uplevel #<NUM> \\{info exists $var\\}\"",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.119216+00:00",
+      "last_seen": "2026-04-26T17:33:59.122543+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@     set cmd \"uplevel #0 \\{info exists $var\\}\"",
+        "#@     set cmd \"uplevel #0 \\{info exists $var\\}\""
+      ]
+    },
+    {
+      "template_id": "82e6f57864d9",
+      "template": "#@     if { ![eval $cmd] } {",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.119252+00:00",
+      "last_seen": "2026-04-26T17:33:59.122592+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@     if { ![eval $cmd] } {",
+        "#@     if { ![eval $cmd] } {"
+      ]
+    },
+    {
+      "template_id": "7ffb2decdd08",
+      "template": "#@       # Remove it",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.119287+00:00",
+      "last_seen": "2026-04-26T17:33:59.122640+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@       # Remove it",
+        "#@       # Remove it"
+      ]
+    },
+    {
+      "template_id": "d203c80128a8",
+      "template": "#@       set n [lsearch $_Variable_Groups($group) $var]",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.119322+00:00",
+      "last_seen": "2026-04-26T17:33:59.122679+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@       set n [lsearch $_Variable_Groups($group) $var]",
+        "#@       set n [lsearch $_Variable_Groups($group) $var]"
+      ]
+    },
+    {
+      "template_id": "d7053efb4f1c",
+      "template": "#@       set $_Variable_Groups($group) [lreplace $_Variable_Groups($group) $n $n]",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.119358+00:00",
+      "last_seen": "2026-04-26T17:33:59.122716+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@       set $_Variable_Groups($group) [lreplace $_Variable_Groups($group) $n $n]",
+        "#@       set $_Variable_Groups($group) [lreplace $_Variable_Groups($group) $n $n]"
+      ]
+    },
+    {
+      "template_id": "8f3952784a59",
+      "template": "#@ #  SYNTAX:      _Variable_Groups_Get_Groups",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.120422+00:00",
+      "last_seen": "2026-04-26T17:33:59.121396+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@ #  SYNTAX:      _Variable_Groups_Get_Groups",
+        "#@ #  SYNTAX:      _Variable_Groups_Get_Groups"
+      ]
+    },
+    {
+      "template_id": "aeedc6398340",
+      "template": "#@ #                *[-hdl_compiler]       (Use HDL Compiler (ignored))",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.123954+00:00",
+      "last_seen": "2026-04-26T17:33:59.125303+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@ #                *[-hdl_compiler]       (Use HDL Compiler (ignored))",
+        "#@ #                *[-hdl_compiler]       (Use HDL Compiler (ignored))"
+      ]
+    },
+    {
+      "template_id": "7191a72f135c",
+      "template": "#@ #                file_names             (Files to read)",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.123989+00:00",
+      "last_seen": "2026-04-26T17:33:59.125338+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@ #                file_names             (Files to read)",
+        "#@ #                file_names             (Files to read)"
+      ]
+    },
+    {
+      "template_id": "cd4e4059373a",
+      "template": "#@    {-netlist \"Use structural Verilog netlist reader\" \"\" boolean optional}",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.124748+00:00",
+      "last_seen": "2026-04-26T17:33:59.125992+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@    {-netlist \"Use structural Verilog netlist reader\" \"\" boolean optional}",
+        "#@    {-netlist \"Use structural Verilog netlist reader\" \"\" boolean optional}"
+      ]
+    },
+    {
+      "template_id": "18558ca2a368",
+      "template": "#@    {-hdl_compiler \"Use HDL Compiler (ignored)\" \"\" boolean {hidden optional}}",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.124827+00:00",
+      "last_seen": "2026-04-26T17:33:59.126086+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@    {-hdl_compiler \"Use HDL Compiler (ignored)\" \"\" boolean {hidden optional}}",
+        "#@    {-hdl_compiler \"Use HDL Compiler (ignored)\" \"\" boolean {hidden optional}}"
+      ]
+    },
+    {
+      "template_id": "346e688b89a7",
+      "template": "#@ #  Usage: ",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.127619+00:00",
+      "last_seen": "2026-04-26T17:33:59.129933+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@ #  Usage: ",
+        "#@ #  Usage: "
+      ]
+    },
+    {
+      "template_id": "8c2e01aa1f21",
+      "template": "#@ #      file_names             (Files to read)",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.127762+00:00",
+      "last_seen": "2026-04-26T17:33:59.130076+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@ #      file_names             (Files to read)",
+        "#@ #      file_names             (Files to read)"
+      ]
+    },
+    {
+      "template_id": "2998adbdd74a",
+      "template": "#@ #  Usage:     ",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.128792+00:00",
+      "last_seen": "2026-04-26T17:33:59.131646+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@ #  Usage:     ",
+        "#@ #  Usage:     "
+      ]
+    },
+    {
+      "template_id": "12a0a7d923e4",
+      "template": "#@     set cmd [format {set_keepout_margin -type soft -outer {%d %d %d %d} [list %s] }         $ra(llx)         $ra(lly)         $ra(urx)         $ra(ury)     \t$ra(objects)]",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.134774+00:00",
+      "last_seen": "2026-04-26T17:33:59.135012+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@     set cmd [format {set_keepout_margin -type soft -outer {%d %d %d %d} [list %s] }         $ra(llx)         $ra(lly)         $ra(urx)         $ra(ury)     \t$ra(objects)]",
+        "#@     set cmd [format {set_keepout_margin -type soft -outer {%d %d %d %d} [list %s] }         $ra(llx)         $ra(lly)         $ra(urx)         $ra(ury)     \t$ra(objects)]"
+      ]
+    },
+    {
+      "template_id": "64d834158fb8",
+      "template": "#@ #               interface",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.135369+00:00",
+      "last_seen": "2026-04-26T17:33:59.135952+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@ #               interface",
+        "#@ #               interface"
+      ]
+    },
+    {
+      "template_id": "ceae63ad801c",
+      "template": "#@      uplevel #<NUM> $dps_cmd",
+      "count": 2,
+      "first_seen": "2026-04-26T17:33:59.136982+00:00",
+      "last_seen": "2026-04-26T17:33:59.137104+00:00",
+      "levels": {
+        "INFO": 2
+      },
+      "services": {
+        "unknown": 2
+      },
+      "exemplars": [
+        "#@      uplevel #0 $dps_cmd",
+        "#@      uplevel #0 $dps_cmd"
+      ]
+    }
+  ],
+  "drilldown": {
+    "top_template_ids": [
+      "20a5063ce73c",
+      "70ff6d13775a",
+      "0e0e251e5377",
+      "243280242f9a",
+      "6d46d0a37883",
+      "80cf89bae4ee",
+      "e1ae2429f9fd",
+      "c7d32e3c3224",
+      "bb2fcd2ece15",
+      "424af5a7e016"
+    ],
+    "top_anomaly_template_ids": [
+      "20a5063ce73c",
+      "70ff6d13775a",
+      "0e0e251e5377",
+      "243280242f9a",
+      "6d46d0a37883",
+      "80cf89bae4ee",
+      "e1ae2429f9fd"
+    ]
+  },
+  "prompt_hint": "You are a reliability engineer. Analyze anomalies first, then dominant templates. Infer likely incident causes, affected services, and next diagnostic queries. Call out uncertainty explicitly.",
+  "qa": {
+    "question": "what went wrong?",
+    "answer": "Most likely issue:\n1. count_spike: '#@ ' (count=485)\n2. count_spike: '#@ #' (count=251)\n3. count_spike: '#@ }' (count=108)\nAffected services (estimated): unknown.\nNext checks: check first occurrence timestamps for the top pattern; filter logs by trace/request ids from exemplar lines; correlate with deploys or dependency latency in the same window."
+  }
+}
