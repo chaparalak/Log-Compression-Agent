@@ -26,6 +26,25 @@ This project is designed for workflows where raw logs are too large/noisy for LL
 - `src/log_agent/qa.py`: local question answering over compressed payload
 - `sample.log`, `sample_user.log`: example input files
 
+## Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[Input Logs\nraw text or NDJSON] --> B[Parser\nparse_raw_logs / parse_json_logs]
+    B --> C[Template Extraction\nDrain3 + fallback miner]
+    C --> D[Windowed Summaries\nsummarize_by_window]
+    D --> E[Flatten + Rank\nflatten_summaries]
+    E --> F[Anomaly Detection\nfind_anomalies]
+    A --> G[First ERROR/FATAL Context\nconfigurable before/after lines]
+    E --> H[Payload Packer\nbuild_llm_payload]
+    F --> H
+    G --> H
+    H --> I[Payload JSON\nmeta + anomalies + templates + context]
+    I --> J[QA Layer\nanswer_question]
+    J --> K[CLI Output\nconsole + JSON file]
+    J --> L[GUI Output\nAnswer panel + Payload panel]
+```
+
 ## Installation
 
 ```bash
@@ -52,6 +71,12 @@ Ask a question while processing:
 
 ```bash
 python -m log_agent.cli --input sample.log --format raw --question "what went wrong?" --output llm_payload.json
+```
+
+Configure first `ERROR`/`FATAL` context sent to LLM:
+
+```bash
+python -m log_agent.cli --input sample.log --format raw --error-context-before 25 --error-context-after 50 --question "what went wrong?"
 ```
 
 Broader question examples:
@@ -107,6 +132,7 @@ Generated payload includes:
 - `anomalies`: ranked anomaly records
 - `templates`: compact template summaries + exemplars
 - `drilldown`: top IDs for follow-up retrieval
+- `first_error_fatal_context`: first `ERROR`/`FATAL` line plus configurable before/after context
 - `prompt_hint`: suggested LLM instruction
 - `qa` (optional): `question` and generated `answer`
 

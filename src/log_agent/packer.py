@@ -25,6 +25,7 @@ def build_llm_payload(
     range_end: datetime | None,
     max_templates: int,
     max_anomalies: int,
+    first_error_context: dict | None,
 ) -> dict:
     top_templates = summaries[:max_templates]
     top_anomalies = anomalies[:max_anomalies]
@@ -58,9 +59,9 @@ def build_llm_payload(
     ]
 
     prompt_hint = (
-        "You are a reliability engineer. Analyze anomalies first, then dominant templates. "
-        "Infer likely incident causes, affected services, and next diagnostic queries. "
-        "Call out uncertainty explicitly."
+        "You are a reliability engineer. Start with first_error_fatal_context when present, then validate "
+        "against anomalies and dominant templates. Explain likely causes, confidence, affected services, and "
+        "the next checks to run. Keep the answer user-friendly and action-oriented."
     )
 
     compression_ratio = (represented_events / total_events) if total_events else 0.0
@@ -87,6 +88,7 @@ def build_llm_payload(
         },
         "anomalies": anomalies_json,
         "templates": templates_json,
+        "first_error_fatal_context": first_error_context,
         "drilldown": {
             "top_template_ids": [t["template_id"] for t in templates_json[:10]],
             "top_anomaly_template_ids": [a["template_id"] for a in anomalies_json[:10]],

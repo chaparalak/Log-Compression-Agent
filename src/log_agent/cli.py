@@ -22,6 +22,8 @@ def _args() -> argparse.Namespace:
     p.add_argument("--window-minutes", type=int, default=5)
     p.add_argument("--max-templates", type=int, default=80)
     p.add_argument("--max-anomalies", type=int, default=40)
+    p.add_argument("--error-context-before", type=int, default=25)
+    p.add_argument("--error-context-after", type=int, default=50)
     p.add_argument("--question", default="", help="Question to ask about the compressed logs")
     p.add_argument("--output", default="llm_payload.json")
     return p.parse_args()
@@ -42,6 +44,8 @@ def main() -> None:
             window_minutes=args.window_minutes,
             max_templates=args.max_templates,
             max_anomalies=args.max_anomalies,
+            error_context_before=args.error_context_before,
+            error_context_after=args.error_context_after,
         )
     )
 

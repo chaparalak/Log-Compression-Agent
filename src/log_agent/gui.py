@@ -28,6 +28,8 @@ class LogAgentGUI:
         self.window_minutes = tk.IntVar(value=5)
         self.max_templates = tk.IntVar(value=80)
         self.max_anomalies = tk.IntVar(value=40)
+        self.error_context_before = tk.IntVar(value=25)
+        self.error_context_after = tk.IntVar(value=50)
 
         self.status = tk.StringVar(value="Ready")
         self.question = tk.StringVar(value="what went wrong?")
@@ -67,6 +69,12 @@ class LogAgentGUI:
         ttk.Label(opts, text="Max anomalies").grid(row=0, column=6, sticky="w", padx=4, pady=4)
         ttk.Entry(opts, textvariable=self.max_anomalies, width=10).grid(row=0, column=7, sticky="w", padx=4, pady=4)
 
+        ttk.Label(opts, text="Error ctx before").grid(row=1, column=0, sticky="w", padx=4, pady=4)
+        ttk.Entry(opts, textvariable=self.error_context_before, width=10).grid(row=1, column=1, sticky="w", padx=4, pady=4)
+
+        ttk.Label(opts, text="Error ctx after").grid(row=1, column=2, sticky="w", padx=4, pady=4)
+        ttk.Entry(opts, textvariable=self.error_context_after, width=10).grid(row=1, column=3, sticky="w", padx=4, pady=4)
+
         self.json_fields = ttk.LabelFrame(main, text="JSON Field Mapping", padding=10)
         self.json_fields.pack(fill="x", pady=(10, 0))
 
@@ -97,7 +105,15 @@ class LogAgentGUI:
 
         result_frame = ttk.LabelFrame(main, text="Result", padding=10)
         result_frame.pack(fill="both", expand=True)
-        self.result_text = tk.Text(result_frame, wrap="none")
+
+        answer_frame = ttk.LabelFrame(result_frame, text="Answer", padding=8)
+        answer_frame.pack(fill="x")
+        self.answer_text = tk.Text(answer_frame, wrap="word", height=8)
+        self.answer_text.pack(fill="x")
+
+        payload_frame = ttk.LabelFrame(result_frame, text="Payload JSON", padding=8)
+        payload_frame.pack(fill="both", expand=True, pady=(10, 0))
+        self.result_text = tk.Text(payload_frame, wrap="none")
         self.result_text.pack(fill="both", expand=True)
 
         self._toggle_json_fields()
@@ -140,6 +156,8 @@ class LogAgentGUI:
                 window_minutes=self.window_minutes.get(),
                 max_templates=self.max_templates.get(),
                 max_anomalies=self.max_anomalies.get(),
+                error_context_before=self.error_context_before.get(),
+                error_context_after=self.error_context_after.get(),
             )
 
             self.status.set("Processing logs...")
@@ -148,11 +166,12 @@ class LogAgentGUI:
             result = run_pipeline(opts)
             payload = result.payload
             question = self.question.get().strip()
-            answer_block = ""
+            answer = ""
             if question:
                 answer = answer_question(payload, question)
                 payload["qa"] = {"question": question, "answer": answer}
-                answer_block = f"question={question}\nanswer={answer}\n\n"
+            else:
+                answer = "No question provided. Enter a question in the Ask section to get an analysis."
 
             out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
@@ -160,9 +179,12 @@ class LogAgentGUI:
                 f"events={result.event_count} templates={result.template_count} anomalies={result.anomaly_count}\n"
                 f"payload={out_path.resolve()}\n\n"
             )
+            answer_header = f"Question: {question or '(none)'}\n\n"
             body = json.dumps(payload, indent=2)
+            self.answer_text.delete("1.0", tk.END)
+            self.answer_text.insert("1.0", answer)
             self.result_text.delete("1.0", tk.END)
-            self.result_text.insert("1.0", summary + answer_block + body)
+            self.result_text.insert("1.0", summary + answer_header + body)
             self.status.set("Done")
         except Exception as exc:
             self.status.set("Failed")

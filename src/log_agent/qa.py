@@ -70,11 +70,35 @@ def _next_checks() -> str:
     )
 
 
+def _first_error_context(payload: dict) -> dict | None:
+    context = payload.get("first_error_fatal_context")
+    return context if isinstance(context, dict) else None
+
+
+def _format_first_error_block(payload: dict) -> list[str]:
+    context = _first_error_context(payload)
+    if context is None:
+        return ["First failure signal: none found in raw line scan."]
+
+    line_number = context.get("line_number", "unknown")
+    keyword = context.get("keyword", "ERROR/FATAL")
+    line = str(context.get("line", "")).strip() or "(empty line)"
+    window = context.get("window", {}) if isinstance(context.get("window"), dict) else {}
+    before = window.get("before_lines", 0)
+    after = window.get("after_lines", 0)
+    return [
+        f"First failure signal: {keyword} at line {line_number}.",
+        f"Context sent to LLM: {before} lines before, {after} lines after.",
+        f"Trigger line: {line}",
+    ]
+
+
 def _answer_what_went_wrong(payload: dict) -> str:
     anomalies = payload.get("anomalies", [])
     templates = payload.get("templates", [])
     services = _top_services(templates)
     service_text = ", ".join(services) if services else "unknown"
+    context_block = _format_first_error_block(payload)
 
     if anomalies:
         by_template: dict[str, dict] = {}
@@ -86,15 +110,20 @@ def _answer_what_went_wrong(payload: dict) -> str:
 
         ranked = sorted(by_template.values(), key=lambda x: float(x.get("score", 0.0)), reverse=True)
         top = ranked[:3]
-        lines = ["Most likely issue:"]
+        lines = ["Incident triage (quick read):", "", "Likely causes:"]
         for i, item in enumerate(top, start=1):
             template = str(item.get("template", "unknown pattern"))
             reason = str(item.get("reason", "anomaly"))
             count = int(item.get("count", 0))
-            lines.append(f"{i}. {reason}: '{template}' (count={count})")
+            lines.append(f"{i}. {reason} - '{template}' (count={count})")
 
+        lines.append("")
+        lines.append("First failure context:")
+        lines.extend(f"- {line}" for line in context_block)
+        lines.append("")
         lines.append(f"Affected services (estimated): {service_text}.")
-        lines.append("Next checks: " + _next_checks() + ".")
+        lines.append("Recommended next steps:")
+        lines.append(f"- {_next_checks()}.")
         return "\n".join(lines)
 
     error_heavy = _find_error_heavy_templates(templates)
@@ -105,11 +134,12 @@ def _answer_what_went_wrong(payload: dict) -> str:
         err = int(levels.get("ERROR", 0)) + int(levels.get("FATAL", 0))
         ratio = err / total
         return (
-            "No explicit anomalies were flagged, but an error-heavy pattern stands out:\n"
-            f"- '{t.get('template', 'unknown pattern')}'\n"
-            f"- errors={err}/{total} ({_fmt_pct(ratio)})\n"
-            f"Affected services (estimated): {service_text}.\n"
-            "This may indicate a low-volume but consistent failure mode."
+            "Incident triage (quick read):\n"
+            "No explicit anomalies were flagged, but one error-heavy pattern stands out.\n"
+            f"- Pattern: '{t.get('template', 'unknown pattern')}'\n"
+            f"- Error ratio: {err}/{total} ({_fmt_pct(ratio)})\n"
+            f"- Affected services (estimated): {service_text}\n"
+            + "\n".join(f"- {line}" for line in context_block)
         )
 
     total_events = payload.get("meta", {}).get("total_events", 0)
@@ -128,12 +158,18 @@ def answer_question(payload: dict, question: str) -> str:
 
     if "first error" in q or "earliest error" in q or ("when" in q and "error" in q):
         first = _earliest_error_template(templates)
-        if first is None:
-            return "No ERROR/FATAL events were found in the compressed payload."
-        return (
-            f"The first error appears at {first.get('first_seen', 'unknown time')}\n"
-            f"Pattern: '{first.get('template', 'unknown pattern')}'"
-        )
+        context = _first_error_context(payload)
+        if first is None and context is None:
+            return "I could not find ERROR/FATAL signals in this payload or raw line scan."
+
+        lines = ["First failure details:"]
+        if first is not None:
+            lines.append(f"- Earliest timestamp in compressed data: {first.get('first_seen', 'unknown time')}")
+            lines.append(f"- Pattern: '{first.get('template', 'unknown pattern')}'")
+        if context is not None:
+            lines.extend(f"- {line}" for line in _format_first_error_block(payload))
+        lines.append("- Next step: correlate this time window with deploys, upstream dependency errors, and request IDs.")
+        return "\n".join(lines)
 
     if "affected service" in q or "which service" in q or "impacted service" in q:
         counts = _total_service_counts(templates)

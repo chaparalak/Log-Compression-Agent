@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import re
 from typing import Literal
 
 from .anomalies import find_anomalies
@@ -12,6 +13,41 @@ from .templating import TemplateExtractor
 
 
 FormatType = Literal["raw", "json"]
+ERROR_FATAL_PATTERN = re.compile(r"\b(error|fatal)\b", re.IGNORECASE)
+
+
+def _extract_first_error_fatal_context(
+    input_path: Path,
+    before_lines: int,
+    after_lines: int,
+) -> dict | None:
+    lines = input_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    for idx, line in enumerate(lines):
+        match = ERROR_FATAL_PATTERN.search(line)
+        if match is None:
+            continue
+
+        start = max(0, idx - before_lines)
+        end = min(len(lines), idx + after_lines + 1)
+        excerpt = []
+        for i in range(start, end):
+            marker = ">>" if i == idx else "  "
+            excerpt.append(f"{marker} {i + 1}: {lines[i]}")
+
+        return {
+            "line_number": idx + 1,
+            "keyword": match.group(1).upper(),
+            "line": line,
+            "window": {
+                "before_lines": before_lines,
+                "after_lines": after_lines,
+                "start_line": start + 1,
+                "end_line": end,
+            },
+            "excerpt": excerpt,
+        }
+
+    return None
 
 
 @dataclass(slots=True)
@@ -26,6 +62,8 @@ class PipelineOptions:
     window_minutes: int = 5
     max_templates: int = 80
     max_anomalies: int = 40
+    error_context_before: int = 25
+    error_context_after: int = 50
 
 
 @dataclass(slots=True)
@@ -64,6 +102,11 @@ def run_pipeline(options: PipelineOptions) -> PipelineResult:
     merged = flatten_summaries(windows)
     anomalies = find_anomalies(merged)
     range_start, range_end = total_window_range(windows, options.window_minutes)
+    first_error_context = _extract_first_error_fatal_context(
+        input_path=options.input_path,
+        before_lines=max(0, options.error_context_before),
+        after_lines=max(0, options.error_context_after),
+    )
 
     payload = build_llm_payload(
         summaries=merged,
@@ -76,6 +119,7 @@ def run_pipeline(options: PipelineOptions) -> PipelineResult:
         range_end=range_end,
         max_templates=options.max_templates,
         max_anomalies=options.max_anomalies,
+        first_error_context=first_error_context,
     )
 
     return PipelineResult(
